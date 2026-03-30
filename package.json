@@ -1,0 +1,12 @@
+{
+  "name": "digital-lava-lamp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional Playwright smoke tests for the Digital Lava Lamp project.",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.53.0"
+  }
+}

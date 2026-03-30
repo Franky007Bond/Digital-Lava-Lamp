@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Lava Lamp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="experience-card">
+            <div class="hero-copy">
+                <p class="eyebrow">Flask + Canvas Atmosphere Study</p>
+                <h1>Digital Lava Lamp</h1>
+                <p class="subtitle">
+                    A warmer, richer lava lamp with smoother metaball blending, layered glass, floating specks,
+                    and slow hypnotic motion designed to feel more lounge corner than tech demo.
+                </p>
+            </div>
+
+            <div class="layout-grid">
+                <div class="lamp-stage">
+                    <div class="halo halo-left"></div>
+                    <div class="halo halo-right"></div>
+
+                    <div class="lamp-frame">
+                        <div class="lamp-cap top"></div>
+
+                        <div class="lamp-body">
+                            <canvas id="lavaCanvas" width="380" height="540" aria-label="Animated digital lava lamp"></canvas>
+                            <div class="glass-distortion"></div>
+                            <div class="glass-reflection primary"></div>
+                            <div class="glass-reflection secondary"></div>
+                            <div class="glass-vignette"></div>
+                        </div>
+
+                        <div class="lamp-cap stem"></div>
+                        <div class="lamp-cap bottom"></div>
+                    </div>
+                </div>
+
+                <section class="control-panel" aria-label="Lava lamp controls">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="panel-kicker">Mood Controls</p>
+                            <h2>Set the room just right</h2>
+                        </div>
+                        <p class="status-pill" id="statusText">Relax mode enabled</p>
+                    </div>
+
+                    <div class="control-grid">
+                        <label class="control">
+                            <span>Blob Count</span>
+                            <input id="blobCount" type="range" min="4" max="12" value="{{ config.blob_count }}">
+                            <strong id="blobCountValue">{{ config.blob_count }}</strong>
+                        </label>
+
+                        <label class="control">
+                            <span>Speed</span>
+                            <input id="speed" type="range" min="0.45" max="1.4" step="0.05" value="{{ config.speed }}">
+                            <strong id="speedValue">{{ '%.2f'|format(config.speed) }}</strong>
+                        </label>
+
+                        <label class="control">
+                            <span>Theme</span>
+                            <select id="theme">
+                                <option value="classic-amber" {% if config.theme == 'classic-amber' %}selected{% endif %}>Classic Amber</option>
+                                <option value="sunset-red" {% if config.theme == 'sunset-red' %}selected{% endif %}>Sunset Red</option>
+                                <option value="golden-glow" {% if config.theme == 'golden-glow' %}selected{% endif %}>Golden Glow</option>
+                                <option value="ember-bloom">Ember Bloom</option>
+                            </select>
+                        </label>
+
+                        <label class="control">
+                            <span>Motion Preset</span>
+                            <select id="motionPreset">
+                                <option value="calm">Calm Drift</option>
+                                <option value="dreamy">Dreamy Lift</option>
+                                <option value="molten">Molten Pulse</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="button-row">
+                        <button id="toggleAnimation" type="button">Pause</button>
+                        <button id="toggleAmbient" type="button" class="secondary">Ambient On</button>
+                        <button id="resetAnimation" type="button" class="secondary">Reset</button>
+                    </div>
+
+                    <p class="panel-note">
+                        Settings are saved locally, so your favorite lamp mood will still be here next time.
+                    </p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.APP_CONFIG = {{ config|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

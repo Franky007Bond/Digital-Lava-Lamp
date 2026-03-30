@@ -1,0 +1,401 @@
+:root {
+    --bg-top: #120d16;
+    --bg-bottom: #040507;
+    --card: rgba(17, 14, 22, 0.76);
+    --card-border: rgba(255, 222, 181, 0.09);
+    --text-main: #f7e8d4;
+    --text-soft: rgba(247, 232, 212, 0.72);
+    --text-faint: rgba(247, 232, 212, 0.5);
+    --accent: rgb(255, 188, 92);
+    --accent-strong: rgb(255, 117, 56);
+    --button-bg: rgba(255, 214, 160, 0.08);
+    --button-border: rgba(255, 214, 160, 0.16);
+    --shadow: 0 40px 120px rgba(0, 0, 0, 0.52);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 167, 92, 0.12), transparent 28%),
+        radial-gradient(circle at 15% 20%, rgba(255, 124, 52, 0.1), transparent 22%),
+        radial-gradient(circle at 85% 10%, rgba(225, 70, 42, 0.08), transparent 18%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    background:
+        radial-gradient(circle at 50% 30%, rgba(255, 214, 143, 0.05), transparent 35%),
+        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.22));
+}
+
+body::after {
+    opacity: 0.25;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.2rem;
+}
+
+.experience-card {
+    width: min(1160px, 100%);
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    border-radius: 34px;
+    border: 1px solid var(--card-border);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+        var(--card);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(22px);
+}
+
+.hero-copy {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.eyebrow,
+.panel-kicker {
+    margin: 0 0 0.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    line-height: 0.96;
+}
+
+h1 {
+    font-size: clamp(2.9rem, 7vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.subtitle {
+    margin: 1rem auto 0;
+    max-width: 60ch;
+    font-size: 1.03rem;
+    line-height: 1.8;
+    color: var(--text-soft);
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 460px) minmax(300px, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.4rem);
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.lamp-stage {
+    position: relative;
+    min-height: 700px;
+    display: grid;
+    place-items: center;
+}
+
+.halo {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(34px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.halo-left {
+    width: 180px;
+    height: 420px;
+    left: 9%;
+    top: 20%;
+    background: radial-gradient(circle, rgba(255, 176, 99, 0.22), transparent 68%);
+}
+
+.halo-right {
+    width: 220px;
+    height: 360px;
+    right: 6%;
+    top: 28%;
+    background: radial-gradient(circle, rgba(255, 93, 52, 0.16), transparent 72%);
+}
+
+.lamp-frame {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0;
+    width: 260px;
+    filter: drop-shadow(0 0 30px rgba(255, 161, 74, 0.16));
+}
+
+.lamp-cap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 232, 196, 0.1);
+    background:
+        linear-gradient(90deg, rgba(52, 52, 52, 0.98) 0%, rgba(210, 210, 210, 0.96) 22%, rgba(120, 120, 120, 0.98) 46%, rgba(18, 18, 18, 0.98) 50%, rgba(220, 220, 220, 0.95) 60%, rgba(84, 84, 84, 0.98) 100%),
+        linear-gradient(180deg, rgba(255, 245, 226, 0.14), rgba(255, 255, 255, 0) 40%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 247, 228, 0.12),
+        0 12px 22px rgba(0, 0, 0, 0.3);
+}
+
+.lamp-cap.top {
+    width: 128px;
+    height: 34px;
+    margin-bottom: -4px;
+    border-radius: 8px 8px 12px 12px;
+    clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+}
+
+.lamp-cap.stem {
+    display: none;
+}
+
+.lamp-cap.bottom {
+    width: 150px;
+    height: 138px;
+    margin-top: -6px;
+    border-radius: 10px 10px 18px 18px;
+    clip-path: polygon(28% 0%, 72% 0%, 88% 100%, 12% 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 247, 228, 0.12),
+        0 14px 28px rgba(0, 0, 0, 0.34);
+}
+
+.lamp-body {
+    position: relative;
+    width: min(122px, 30vw);
+    aspect-ratio: 0.42;
+    overflow: hidden;
+    padding: 8px 7px 9px;
+    border-radius: 16px 16px 20px 20px / 10px 10px 16px 16px;
+    border: 1px solid rgba(255, 231, 198, 0.13);
+    background:
+        linear-gradient(180deg, rgba(255, 242, 214, 0.1), rgba(33, 17, 16, 0.22)),
+        radial-gradient(circle at 50% 20%, rgba(255, 244, 220, 0.04), transparent 38%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 246, 223, 0.04),
+        inset 0 18px 30px rgba(255, 255, 255, 0.03),
+        inset 0 -24px 26px rgba(0, 0, 0, 0.18),
+        0 32px 54px rgba(0, 0, 0, 0.42);
+}
+
+#lavaCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px 12px 18px 18px;
+    background: linear-gradient(180deg, rgba(29, 16, 10, 0.96), rgba(7, 7, 8, 0.99));
+}
+
+.glass-distortion,
+.glass-reflection,
+.glass-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.glass-distortion {
+    opacity: 0.6;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.12), transparent 24%),
+        radial-gradient(circle at 50% 84%, rgba(255, 236, 218, 0.08), transparent 22%),
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.06) 24%, transparent 38%, transparent 66%, rgba(255, 255, 255, 0.05) 82%, transparent 100%);
+    mix-blend-mode: screen;
+}
+
+.glass-reflection.primary {
+    left: 46%;
+    top: 6%;
+    bottom: 10%;
+    width: 5%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.02));
+    opacity: 0.82;
+    filter: blur(0.6px);
+}
+
+.glass-reflection.secondary {
+    left: 24%;
+    top: 8%;
+    bottom: 18%;
+    width: 8%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 240, 214, 0.09), rgba(255, 255, 255, 0.01));
+    opacity: 0.46;
+}
+
+.glass-vignette {
+    border-radius: inherit;
+    box-shadow:
+        inset 0 0 70px rgba(255, 255, 255, 0.03),
+        inset 0 -28px 40px rgba(0, 0, 0, 0.18),
+        inset 22px 0 26px rgba(255, 255, 255, 0.02),
+        inset -24px 0 26px rgba(0, 0, 0, 0.14);
+}
+
+.control-panel {
+    padding: 1.35rem;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 225, 184, 0.08);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+        rgba(255, 255, 255, 0.025);
+}
+
+.panel-heading {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.status-pill {
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 206, 132, 0.08);
+    border: 1px solid rgba(255, 206, 132, 0.14);
+    color: rgba(255, 223, 176, 0.94);
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.control {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 230, 196, 0.05);
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+.control strong {
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+input[type="range"],
+select,
+button {
+    width: 100%;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+select,
+button {
+    border: 1px solid var(--button-border);
+    border-radius: 14px;
+    background: var(--button-bg);
+    color: var(--text-main);
+    padding: 0.82rem 0.95rem;
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 214, 153, 0.26);
+    background: rgba(255, 208, 146, 0.14);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+button.secondary {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.button-row {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1.05rem;
+}
+
+.panel-note {
+    margin: 1rem 0 0;
+    color: var(--text-faint);
+    line-height: 1.7;
+    font-size: 0.94rem;
+}
+
+@media (max-width: 980px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lamp-stage {
+        min-height: auto;
+        padding: 0.5rem 0 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .experience-card {
+        border-radius: 26px;
+        padding: 1.1rem;
+    }
+
+    .panel-heading,
+    .button-row {
+        flex-direction: column;
+    }
+
+    .status-pill {
+        white-space: normal;
+    }
+
+    .control-grid {
+        grid-template-columns: 1fr;
+    }
+}
